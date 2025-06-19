@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ContextAI - Contextual AI Analysis API</title>
+  <meta name="description" content="Unlock the power of AI to analyze and understand your data in context." />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-foreground: #fff;
+      --background: #f9fafb;
+      --accent: #e0e7ff;
+      --accent-foreground: #3730a3;
+      --muted-foreground: #6b7280;
+      --ring: #6366f1;
+      --input: #d1d5db;
+      --shadow: 0 2px 8px rgba(79, 70, 229, 0.08);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: var(--background);
+      color: #18181b;
+      min-height: 100vh;
+    }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1; }
+    .min-h-screen { min-height: 100vh; }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      border-bottom: 1px solid #e5e7eb;
+      background: rgba(249, 250, 251, 0.95);
+      backdrop-filter: blur(8px);
+    }
+    .h-14 { height: 3.5rem; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .space-x-2 > * + * { margin-left: 0.5rem; }
+    .space-x-4 > * + * { margin-left: 1rem; }
+    .space-x-6 > * + * { margin-left: 1.5rem; }
+    .font-bold { font-weight: bold; }
+    .font-heading { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 700; }
+    .text-3xl { font-size: 2rem; }
+    .text-5xl { font-size: 3rem; }
+    .text-6xl { font-size: 3.75rem; }
+    .text-7xl { font-size: 4.5rem; }
+    .text-sm { font-size: 0.875rem; }
+    .leading-normal { line-height: 1.5; }
+    .leading-loose { line-height: 2; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .border { border: 1px solid #e5e7eb; }
+    .bg-primary { background: var(--primary); }
+    .bg-background { background: var(--background); }
+    .bg-accent { background: var(--accent); }
+    .text-primary-foreground { color: var(--primary-foreground); }
+    .text-accent-foreground { color: var(--accent-foreground); }
+    .text-muted-foreground { color: var(--muted-foreground); }
+    .shadow { box-shadow: var(--shadow); }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .transition-colors { transition: background 0.2s, color 0.2s; }
+    .hover\:bg-primary\/90:hover { background: #6366f1; }
+    .hover\:text-primary:hover { color: var(--primary); }
+    .hover\:bg-accent:hover { background: var(--accent); }
+    .hover\:text-accent-foreground:hover { color: var(--accent-foreground); }
+    .inline-flex { display: inline-flex; }
+    .h-9 { height: 2.25rem; }
+    .h-11 { height: 2.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-8 { padding-left: 2rem; padding-right: 2rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .pb-8 { padding-bottom: 2rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .md\:pb-12 { padding-bottom: 3rem; }
+    .md\:pt-10 { padding-top: 2.5rem; }
+    .lg\:py-32 { padding-top: 8rem; padding-bottom: 8rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-2 { gap: 0.5rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .text-center { text-align: center; }
+    .border-t { border-top: 1px solid #e5e7eb; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .md\:py-0 { padding-top: 0; padding-bottom: 0; }
+    a { text-decoration: none; color: inherit; }
+    a.underline { text-decoration: underline; }
+    a:hover { text-decoration: underline; }
+    .focus-visible\:outline-none:focus { outline: none; }
+    .focus-visible\:ring-1:focus { box-shadow: 0 0 0 2px var(--ring); }
+    .focus-visible\:ring-ring:focus { box-shadow: 0 0 0 2px var(--ring); }
+    .disabled\:pointer-events-none:disabled { pointer-events: none; }
+    .disabled\:opacity-50:disabled { opacity: 0.5; }
+    @media (max-width: 768px) {
+      .sm\:text-xl { font-size: 1.25rem; }
+      .sm\:leading-8 { line-height: 2rem; }
+      .sm\:text-3xl { font-size: 2rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .sm\:leading-7 { line-height: 1.75rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:text-6xl { font-size: 3.75rem; }
+      .md\:pb-12 { padding-bottom: 3rem; }
+      .md\:pt-10 { padding-top: 2.5rem; }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .md\:h-24 { height: 6rem; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:justify-end { justify-content: flex-end; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+      .lg\:py-32 { padding-top: 8rem; padding-bottom: 8rem; }
+    }
+    .grid { display: grid; }
+    .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .overflow-hidden { overflow: hidden; }
+    .p-2 { padding: 0.5rem; }
+    .p-6 { padding: 1.5rem; }
+    .h-\[180px\] { height: 180px; }
+    .justify-center { justify-content: center; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .md\:py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+    .lg\:py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+  </style>
+</head>
+<body>
+  <div class="flex min-h-screen flex-col">
+    <header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div class="container flex h-14 items-center">
+        <div class="mr-4 flex">
+          <a class="mr-6 flex items-center space-x-2" href="/">
+            <span class="font-bold">ContextAI</span>
+          </a>
+        </div>
+        <div class="flex flex-1 items-center justify-between space-x-2 md:justify-end">
+          <nav class="flex items-center space-x-6">
+            <a class="text-sm font-medium transition-colors hover:text-primary" href="#features">Features</a>
+            <a class="text-sm font-medium transition-colors hover:text-primary" href="/pricing">Pricing</a>
+            <a class="text-sm font-medium transition-colors hover:text-primary" href="/login">Login</a>
+            <a class="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" href="/signup">Get Started</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1">
+      <section class="space-y-6 pb-8 pt-6 md:pb-12 md:pt-10 lg:py-32">
+        <div class="container flex max-w-[64rem] flex-col items-center gap-4 text-center">
+          <h1 class="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl">Contextual AI Analysis for Your Data</h1>
+          <p class="max-w-[42rem] leading-normal text-muted-foreground sm:text-xl sm:leading-8">Unlock the power of AI to analyze and understand your data in context. Our API provides deep insights and meaningful analysis.</p>
+          <div class="space-x-4">
+            <a class="inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" href="/signup">Get Started</a>
+            <a class="inline-flex h-11 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" href="/login">Login</a>
+            <a class="inline-flex h-11 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" href="#features">Learn More</a>
+          </div>
+        </div>
+      </section>
+      <section id="features" class="container space-y-6 py-8 md:py-12 lg:py-24">
+        <div class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
+          <h2 class="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl">Features</h2>
+          <p class="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7">Powerful features to help you analyze and understand your data</p>
+        </div>
+        <div class="mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3">
+          <div class="relative overflow-hidden rounded-lg border bg-background p-2">
+            <div class="flex h-[180px] flex-col justify-between rounded-md p-6">
+              <div class="space-y-2">
+                <h3 class="font-bold">Contextual Analysis</h3>
+                <p class="text-sm text-muted-foreground">Understand your data in its full context with our advanced AI analysis.</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative overflow-hidden rounded-lg border bg-background p-2">
+            <div class="flex h-[180px] flex-col justify-between rounded-md p-6">
+              <div class="space-y-2">
+                <h3 class="font-bold">Real-time Processing</h3>
+                <p class="text-sm text-muted-foreground">Get instant insights with our real-time processing capabilities.</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative overflow-hidden rounded-lg border bg-background p-2">
+            <div class="flex h-[180px] flex-col justify-between rounded-md p-6">
+              <div class="space-y-2">
+                <h3 class="font-bold">Scalable API</h3>
+                <p class="text-sm text-muted-foreground">Scale your analysis needs with our flexible API plans.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t py-6 md:py-0">
+      <div class="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
+        <div class="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
+          <p class="text-center text-sm leading-loose text-muted-foreground md:text-left">
+            Built by ContextAI. The source code is available on
+            <a href="https://github.com/yourusername/contextai" target="_blank" rel="noreferrer" class="font-medium underline underline-offset-4"> GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    // Disable all link navigation for view-only mode
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+        });
+      });
+    });
+  </script>
+</body>
+</html> 
